@@ -6,7 +6,7 @@
     <title>Book | Sehmbi Dental Hygiene</title>
     <meta name="description" content="Online booking is coming soon. Call or email to book your visit at Sehmbi Dental Hygiene in Mississauga.">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#387a7d">
+    <meta name="theme-color" content="#1b3b40">
     <meta property="og:title" content="Book | Sehmbi Dental Hygiene">
     <meta property="og:description" content="Online booking is coming soon. Call or email to book your visit.">
     <meta property="og:type" content="website">
@@ -36,43 +36,37 @@
           <a href="/#offers">Offers</a>
           <a href="/#why">Why us</a>
           <a href="/book" aria-current="page">Book</a>
-          <a href="/#visit">Visit</a>
+          <a href="#visit">Visit</a>
         </nav>
         <a class="header-call" href="tel:+14373313532">437-331-3532</a>
       </div>
     </header>
     <main id="main">
-      <section class="section book" id="book">
+      <section class="book" id="book">
         <div class="wrap book-grid">
           <div>
             <p class="eyebrow">Sehmbi Dental Hygiene</p>
             <h1>Online booking is coming soon.</h1>
             <p class="lead">Call or email to book your visit. The times below are a preview, so you can see the calendar before live booking is connected.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="tel:+14373313532">Call 437-331-3532</a>
+              <a class="btn btn-gold" href="tel:+14373313532">Call 437-331-3532</a>
               <a class="btn btn-ghost" href="mailto:Sehmbidentalhygiene@gmail.com">Email us</a>
             </div>
           </div>
           <div data-booking></div>
         </div>
       </section>
-      <section class="section visit" id="visit">
-        <div class="wrap visit-grid">
-          <div>
-            <p class="eyebrow">The clinic</p>
-            <h2>Unit 201, 2444 Hurontario Street</h2>
-            <p class="address">Mississauga, ON</p>
-            <p class="speak">We speak English, Punjabi, Hindi and Urdu.</p>
-          </div>
-          <div>
-            <div class="map-frame">
-              <iframe
-                data-map
-                title="Map showing Unit 201, 2444 Hurontario Street, Mississauga"
-                referrerpolicy="no-referrer-when-downgrade"
-                data-src="https://www.openstreetmap.org/export/embed.html?bbox=-79.6222%2C43.5718%2C-79.6022%2C43.5818&amp;layer=mapnik&amp;marker=43.5768133%2C-79.6122009"></iframe>
+      <section class="visit" id="visit">
+        <div class="wrap">
+          <div class="map-stage">
+            <div class="clinic-map" data-lat="43.5768133" data-lng="-79.6122009" role="region" aria-label="Map of Unit 201, 2444 Hurontario Street, Mississauga"></div>
+            <div class="visit-card">
+              <p class="eyebrow">The clinic</p>
+              <h2>Unit 201, 2444 Hurontario Street</h2>
+              <p>Mississauga, ON</p>
+              <p>We speak English, Punjabi, Hindi and Urdu.</p>
+              <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Unit%20201%2C%202444%20Hurontario%20Street%2C%20Mississauga%2C%20ON" target="_blank" rel="noopener noreferrer">Get directions</a>
             </div>
-            <a class="map-link" href="https://www.openstreetmap.org/?mlat=43.5768133&amp;mlon=-79.6122009#map=17/43.5768133/-79.6122009" target="_blank" rel="noopener noreferrer">Open the map</a>
           </div>
         </div>
       </section>
@@ -98,6 +92,8 @@
       <a class="btn btn-primary" href="#book">Book now</a>
       <a class="btn btn-ghost" href="tel:+14373313532">Call</a>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
     <script src="/js/motion.js" defer></script>
     <script src="/js/booking.js" defer></script>
   </body>

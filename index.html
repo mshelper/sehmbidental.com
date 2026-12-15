@@ -6,7 +6,7 @@
     <title>Sehmbi Dental Hygiene</title>
     <meta name="description" content="Sehmbi Dental Hygiene is now open in Mississauga. Accepting new patients. Unit 201, 2444 Hurontario Street. Call 437-331-3532.">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#387a7d">
+    <meta name="theme-color" content="#1b3b40">
     <meta property="og:title" content="Sehmbi Dental Hygiene">
     <meta property="og:description" content="Now open in Mississauga. Accepting new patients for dental hygiene care. Your Smiles' Best Friend.">
     <meta property="og:type" content="website">
@@ -42,162 +42,178 @@
       </div>
     </header>
     <main id="main">
-      <section class="hero">
-        <svg class="swoosh swoosh-tl" data-depth="0.15" viewBox="0 0 200 200" aria-hidden="true">
-          <path fill="#387a7d" d="M0 0h170C170 0 170 170 0 170z"/>
-          <path d="M152 18C152 18 152 148 18 148" fill="none" stroke="#d1b46d" stroke-width="1.6"/>
+      <section class="hero" id="hero">
+        <svg class="swoosh swoosh-tl" viewBox="0 0 200 200" aria-hidden="true">
+          <path fill="#387a7d" d="M0 0h150C150 0 150 150 0 150z"/>
+          <path d="M132 16C132 16 132 128 16 128" fill="none" stroke="#d1b46d" stroke-width="1.6"/>
         </svg>
-        <svg class="swoosh swoosh-br" data-depth="-0.12" viewBox="0 0 200 200" aria-hidden="true">
-          <g transform="rotate(180 100 100)">
-            <path fill="#387a7d" d="M0 0h170C170 0 170 170 0 170z"/>
-            <path d="M152 18C152 18 152 148 18 148" fill="none" stroke="#d1b46d" stroke-width="1.6"/>
-          </g>
-        </svg>
-        <svg class="leaf-art leaf-left" data-depth="0.28" viewBox="0 0 80 170" aria-hidden="true">
+        <svg class="leaf-art" viewBox="0 0 80 160" aria-hidden="true">
           <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-            <path d="M40 158C40 100 40 46 40 12"/>
-            <path d="M40 48C24 38 14 24 12 8c12 8 22 22 28 40"/>
-            <path d="M40 74c16-12 26-28 28-46-14 12-22 30-28 46"/>
-            <path d="M40 104c-16-8-26-24-28-40 12 10 20 26 28 40"/>
-            <path d="M40 130c14-8 24-22 26-38-12 10-18 24-26 38"/>
+            <path d="M40 150C40 90 40 40 40 12"/>
+            <path d="M40 48C24 38 14 22 12 8c12 10 22 24 28 40"/>
+            <path d="M40 78c16-10 26-26 28-42-12 10-20 26-28 42"/>
+            <path d="M40 112c-14-8-24-22-26-38 12 10 18 24 26 38"/>
           </g>
         </svg>
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <p class="banner">Professional preventive dental hygiene care</p>
-            <h1>Now open<br>in Mississauga</h1>
+            <h1>
+              <span class="line"><span>Now open</span></span>
+              <span class="line"><span>in Mississauga</span></span>
+            </h1>
             <p class="lead">Accepting new patients for dental hygiene care.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="#book">Book now</a>
+              <a class="btn btn-primary magnet" href="#book">Book now</a>
               <a class="btn btn-ghost" href="tel:+14373313532">Call 437-331-3532</a>
             </div>
           </div>
-          <div class="seal">
-            <svg viewBox="0 0 160 160" aria-hidden="true">
-              <circle cx="80" cy="80" r="76" fill="#d1b46d"/>
-              <circle cx="80" cy="80" r="68" fill="none" stroke="#f6f5f2" stroke-width="2"/>
-              <circle cx="80" cy="80" r="62" fill="#fbf7ee"/>
-              <circle cx="80" cy="80" r="55" fill="none" stroke="#d1b46d" stroke-width="1.2"/>
-              <path fill="#d1b46d" d="M80 16l2.4 6.8 6.8.3-5.4 4.3 1.9 6.6L80 30.2l-5.7 3.8 1.9-6.6-5.4-4.3 6.8-.3z"/>
-            </svg>
-            <p>New<br>patients<br>welcome</p>
+          <div class="hero-stage">
+            <div class="seal">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <g class="seal-ring">
+                  <circle cx="80" cy="80" r="74" fill="none" stroke="#d1b46d" stroke-width="3"/>
+                  <circle cx="80" cy="80" r="66" fill="none" stroke="#d1b46d" stroke-width="1"/>
+                  <path fill="#d1b46d" d="M80 8l2.2 6.2 6.4.2-5 4 1.8 6.2L80 21l-5.4 3.6 1.8-6.2-5-4 6.4-.2z"/>
+                </g>
+                <circle cx="80" cy="86" r="48" fill="#fbf7ee"/>
+              </svg>
+              <p>New<br>patients<br>welcome</p>
+            </div>
+            <div class="glass-orb">
+              <canvas aria-hidden="true"></canvas>
+              <div class="orbit-ring" aria-hidden="true"></div>
+              <div class="tooth-spin" aria-hidden="true">
+                <svg viewBox="0 0 80 100">
+                  <path fill="#f7f4ee" stroke="#1b3b40" stroke-width="1.6" d="M40 6c-14 1-24 14-25 28-1 12 4 20 9 30 2.2 4.4 1.2 12 4.2 20 1.2 3.2 4 4 6.2-.4 1.8-3.6 3-8 4-11 .6-2 1.6-2 2.4 0 1.2 3.4 2.4 8 4.2 11.2 2.4 4.4 5.6 3.2 6.8-.6 2.6-8 1.8-16 4-20 5-10 10-18 9-30C64 20 54 7 40 6z"/>
+                </svg>
+                <svg class="back" viewBox="0 0 80 100">
+                  <path fill="#e7f1f0" stroke="#1b3b40" stroke-width="1.6" d="M40 6c-14 1-24 14-25 28-1 12 4 20 9 30 2.2 4.4 1.2 12 4.2 20 1.2 3.2 4 4 6.2-.4 1.8-3.6 3-8 4-11 .6-2 1.6-2 2.4 0 1.2 3.4 2.4 8 4.2 11.2 2.4 4.4 5.6 3.2 6.8-.6 2.6-8 1.8-16 4-20 5-10 10-18 9-30C64 20 54 7 40 6z"/>
+                </svg>
+              </div>
+              <div class="orb-rim" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section offers" id="offers">
+      <section class="offers" id="offers">
         <div class="wrap">
           <p class="eyebrow">New patient offers</p>
-          <h2>A small welcome for your first visit.</h2>
+          <h2>For your first visit.</h2>
           <div class="offer-grid">
-            <article class="offer-card" data-reveal>
+            <article class="offer-card">
+              <div class="offer-shine" aria-hidden="true"></div>
               <p class="offer-kicker">Offer 1</p>
               <h3><span class="offer-get">Get a</span><span class="offer-value">$15</span>Amazon gift card</h3>
+              <div class="offer-art" aria-hidden="true"><div class="gift-box"><span>$15</span></div></div>
             </article>
-            <article class="offer-card" data-reveal>
+            <article class="offer-card">
+              <div class="offer-shine" aria-hidden="true"></div>
               <p class="offer-kicker">Offer 2</p>
               <h3><span class="offer-get">Get a</span><span class="offer-value">Free</span>electric toothbrush</h3>
+              <div class="offer-art" aria-hidden="true">
+                <svg class="brush" viewBox="0 0 160 80">
+                  <rect x="78" y="34" width="70" height="10" rx="5" fill="#1b3b40"/>
+                  <rect x="18" y="22" width="62" height="34" rx="12" fill="#f7f4ee" stroke="#1b3b40" stroke-width="2"/>
+                  <path d="M30 22v-8M42 22v-10M54 22v-8M66 22v-10" stroke="#387a7d" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="132" cy="39" r="6" fill="#d1b46d"/>
+                </svg>
+              </div>
             </article>
           </div>
           <p class="fine">Conditions apply. Offers valid for new patients only.</p>
         </div>
       </section>
 
-      <section class="section midwater" id="services" data-midwater>
-        <div class="pearl" data-pearl aria-hidden="true"></div>
+      <section class="services" id="services">
         <div class="wrap">
           <p class="eyebrow">Our services</p>
-          <h2>Care for the whole visit.</h2>
+          <h2>The work we do.</h2>
           <div class="bento">
-            <article class="bento-card span-4" data-rise>
-              <div class="bento-float">
-                <span class="num">01</span>
-                <h3>Scaling (cleaning)</h3>
+            <article class="bento-card card-scale">
+              <span class="num">01</span>
+              <div class="fisheye" aria-hidden="true">
+                <svg class="mini-tooth tooth-spin" viewBox="0 0 80 100" style="animation-duration: 16s">
+                  <path fill="#f7f4ee" stroke="#1b3b40" stroke-width="2" d="M40 6c-14 1-24 14-25 28-1 12 4 20 9 30 2.2 4.4 1.2 12 4.2 20 1.2 3.2 4 4 6.2-.4 1.8-3.6 3-8 4-11 .6-2 1.6-2 2.4 0 1.2 3.4 2.4 8 4.2 11.2 2.4 4.4 5.6 3.2 6.8-.6 2.6-8 1.8-16 4-20 5-10 10-18 9-30C64 20 54 7 40 6z"/>
+                </svg>
               </div>
+              <h3>Scaling (cleaning)</h3>
             </article>
-            <article class="bento-card span-2" data-rise>
-              <div class="bento-float">
-                <span class="num">02</span>
-                <h3>Polish</h3>
+            <article class="bento-card card-pearl">
+              <span class="num">02</span>
+              <div class="pearl" data-pearl aria-hidden="true"></div>
+              <h3>Whitening</h3>
+            </article>
+            <article class="bento-card card-polish">
+              <span class="num">03</span>
+              <div class="fisheye" aria-hidden="true"><div class="pulse-ring"></div></div>
+              <h3>Polish</h3>
+            </article>
+            <article class="bento-card card-fluor">
+              <span class="num">04</span>
+              <div class="fisheye" aria-hidden="true"><div class="bubbles"><i></i><i></i><i></i></div></div>
+              <h3>Fluoride</h3>
+            </article>
+            <article class="bento-card card-oral">
+              <span class="num">05</span>
+              <div class="fisheye" aria-hidden="true"><div class="scan"></div></div>
+              <h3>Oral cancer screening</h3>
+            </article>
+            <article class="bento-card card-perio">
+              <span class="num">06</span>
+              <div class="fisheye" aria-hidden="true"><div class="pulse-ring" style="animation-duration: 4.4s"></div></div>
+              <h3>Periodontal gum assessment</h3>
+            </article>
+            <article class="bento-card card-dentist">
+              <div class="mini-orbit" aria-hidden="true"><i></i>
+                <svg width="36" height="44" viewBox="0 0 80 100">
+                  <path fill="#f7f4ee" stroke="#1b3b40" stroke-width="3" d="M40 6c-14 1-24 14-25 28-1 12 4 20 9 30 2.2 4.4 1.2 12 4.2 20 1.2 3.2 4 4 6.2-.4 1.8-3.6 3-8 4-11 .6-2 1.6-2 2.4 0 1.2 3.4 2.4 8 4.2 11.2 2.4 4.4 5.6 3.2 6.8-.6 2.6-8 1.8-16 4-20 5-10 10-18 9-30C64 20 54 7 40 6z"/>
+                </svg>
               </div>
-            </article>
-            <article class="bento-card span-2" data-rise>
-              <div class="bento-float">
-                <span class="num">03</span>
-                <h3>Fluoride</h3>
-              </div>
-            </article>
-            <article class="bento-card span-2" data-rise>
-              <div class="bento-float">
-                <span class="num">04</span>
-                <h3>Oral cancer screening</h3>
-              </div>
-            </article>
-            <article class="bento-card span-2" data-rise>
-              <div class="bento-float">
-                <span class="num">05</span>
-                <h3>Periodontal gum assessment</h3>
-              </div>
-            </article>
-            <article class="bento-card span-4" data-rise>
-              <div class="bento-float">
-                <span class="num">06</span>
+              <div>
+                <span class="num">07</span>
                 <h3>Dentist on site for exams, x-rays and treatment planning</h3>
               </div>
             </article>
-            <article class="bento-card span-2" data-rise>
-              <div class="bento-float">
-                <span class="num">07</span>
-                <h3>Night guards</h3>
-              </div>
-            </article>
-            <article class="bento-card span-6" data-rise>
-              <div class="bento-float">
-                <span class="num">08</span>
-                <h3>Whitening</h3>
-              </div>
+            <article class="bento-card card-night">
+              <span class="num">08</span>
+              <div class="fisheye" aria-hidden="true"><div class="crescent"></div></div>
+              <h3>Night guards</h3>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section why" id="why" data-draw>
-        <div class="wrap">
-          <p class="eyebrow">Why choose us</p>
-          <h2>Gentle care, with the details handled.</h2>
-          <div class="path">
-            <div class="path-line" aria-hidden="true"><span></span></div>
-            <ol class="path-list">
-              <li class="path-step" data-step>
-                <span class="path-dot" aria-hidden="true"></span>
-                <p>Gentle and compassionate care</p>
-              </li>
-              <li class="path-step" data-step>
-                <span class="path-dot" aria-hidden="true"></span>
-                <p>Personalized treatment</p>
-              </li>
-              <li class="path-step" data-step>
-                <span class="path-dot" aria-hidden="true"></span>
-                <p>A family-friendly environment</p>
-              </li>
-            </ol>
+      <section class="why" id="why">
+        <div class="wrap why-sticky">
+          <div>
+            <p class="eyebrow">Why choose us</p>
+            <div class="why-list">
+              <div class="why-line" aria-hidden="true"><span></span></div>
+              <ol>
+                <li class="is-on">Gentle and compassionate care</li>
+                <li>Personalized treatment</li>
+                <li>A family-friendly environment</li>
+              </ol>
+            </div>
           </div>
-          <ul class="fact-row">
-            <li data-step>Direct billing to insurance</li>
-            <li data-step>CDCP and most insurance plans accepted</li>
-            <li data-step>Evening and weekend appointments</li>
-          </ul>
+          <div>
+            <p class="why-index" id="why-index">01</p>
+            <h2 class="why-title" id="why-title">Gentle and compassionate care</h2>
+            <p class="why-facts">Direct billing to insurance. CDCP and most insurance plans accepted. Evening and weekend appointments.</p>
+          </div>
         </div>
       </section>
 
-      <section class="section book" id="book">
+      <section class="book" id="book">
         <div class="wrap book-grid">
           <div>
             <p class="eyebrow">Book a visit</p>
             <h2>Online booking is coming soon.</h2>
             <p class="lead">Call or email to book your visit. The calendar is a preview of how booking will feel.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="tel:+14373313532">Call 437-331-3532</a>
+              <a class="btn btn-gold" href="tel:+14373313532">Call 437-331-3532</a>
               <a class="btn btn-ghost" href="mailto:Sehmbidentalhygiene@gmail.com">Email us</a>
             </div>
           </div>
@@ -205,35 +221,23 @@
         </div>
       </section>
 
-      <section class="section visit" id="visit">
-        <div class="wrap visit-grid">
-          <div data-reveal>
-            <p class="eyebrow">The clinic</p>
-            <h2>Come see us in Mississauga.</h2>
-            <p class="address">Unit 201, 2444 Hurontario Street<br>Mississauga, ON</p>
-            <p class="speak">We speak English, Punjabi, Hindi and Urdu.</p>
-            <p><a class="map-link" href="tel:+14373313532">437-331-3532</a></p>
-          </div>
-          <div data-reveal>
-            <div class="map-frame">
-              <iframe
-                data-map
-                title="Map showing Unit 201, 2444 Hurontario Street, Mississauga"
-                referrerpolicy="no-referrer-when-downgrade"
-                data-src="https://www.openstreetmap.org/export/embed.html?bbox=-79.6222%2C43.5718%2C-79.6022%2C43.5818&amp;layer=mapnik&amp;marker=43.5768133%2C-79.6122009"></iframe>
+      <section class="visit" id="visit">
+        <div class="wrap">
+          <div class="map-stage">
+            <div class="clinic-map" data-lat="43.5768133" data-lng="-79.6122009" role="region" aria-label="Map of Unit 201, 2444 Hurontario Street, Mississauga"></div>
+            <div class="visit-card">
+              <p class="eyebrow">The clinic</p>
+              <h2>Unit 201, 2444 Hurontario Street</h2>
+              <p>Mississauga, ON</p>
+              <p>We speak English, Punjabi, Hindi and Urdu.</p>
+              <p><a href="tel:+14373313532">437-331-3532</a></p>
+              <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Unit%20201%2C%202444%20Hurontario%20Street%2C%20Mississauga%2C%20ON" target="_blank" rel="noopener noreferrer">Get directions</a>
             </div>
-            <a class="map-link" href="https://www.openstreetmap.org/?mlat=43.5768133&amp;mlon=-79.6122009#map=17/43.5768133/-79.6122009" target="_blank" rel="noopener noreferrer">Open the map</a>
           </div>
         </div>
       </section>
     </main>
     <footer class="site-footer">
-      <svg class="swoosh swoosh-br" data-depth="0.1" viewBox="0 0 200 200" aria-hidden="true">
-        <g transform="rotate(180 100 100)">
-          <path fill="#143034" d="M0 0h170C170 0 170 170 0 170z"/>
-          <path d="M152 18C152 18 152 148 18 148" fill="none" stroke="#d1b46d" stroke-width="1.6"/>
-        </g>
-      </svg>
       <div class="wrap footer-grid">
         <div>
           <img class="footer-logo" src="/logo.svg" alt="" width="316" height="124">
@@ -254,6 +258,8 @@
       <a class="btn btn-primary" href="#book">Book now</a>
       <a class="btn btn-ghost" href="tel:+14373313532">Call</a>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
     <script src="/js/motion.js" defer></script>
     <script src="/js/booking.js" defer></script>
   </body>
