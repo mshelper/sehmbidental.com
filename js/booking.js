@@ -1,4 +1,4 @@
-/* Front end booking demo. Nothing is sent. Sample times only. */
+/* Choosing a time only builds a text to the clinic. Nothing is stored here. */
 (function () {
   var SERVICES = [
     { id: "cleaning", name: "Cleaning", minutes: 30, icon: "spark" },
@@ -29,12 +29,6 @@
     return '<svg ' + common + '><path d="M8 16c1-5 3-9 6-9s5 4 6 9"/><path d="M7 16h14M10 20h8"/></svg>';
   }
 
-  function pad(n) { return n < 10 ? "0" + n : String(n); }
-
-  function iso(date) {
-    return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
-  }
-
   function openDays() {
     var list = [];
     var cursor = new Date();
@@ -49,22 +43,8 @@
     return list;
   }
 
-  /* Stable sample blocks so the calendar looks partly booked. Not live data. */
-  function blockTaken(dayIso, time) {
-    var n = 0;
-    var key = dayIso + time;
-    var i;
-    for (i = 0; i < key.length; i++) n = (n + key.charCodeAt(i) * (i + 3)) % 19;
-    return n < 4;
-  }
-
-  function slotFits(dayIso, startIndex, blocks) {
-    var i;
-    if (startIndex + blocks > STARTS.length) return false;
-    for (i = 0; i < blocks; i++) {
-      if (blockTaken(dayIso, STARTS[startIndex + i])) return false;
-    }
-    return true;
+  function slotFits(startIndex, blocks) {
+    return startIndex + blocks <= STARTS.length;
   }
 
   function mount(root) {
@@ -104,7 +84,6 @@
       var total = minutes();
       var blocks = Math.max(1, total / 30);
       var day = days[dayIndex];
-      var dayIso = iso(day);
       var chosen = names();
       var serviceCards = SERVICES.map(function (service) {
         var on = selected[service.id] ? " is-on" : "";
@@ -124,10 +103,8 @@
       }).join("");
 
       var slots = STARTS.map(function (time, index) {
-        var taken = blockTaken(dayIso, time);
-        var fits = !taken && slotFits(dayIso, index, total ? blocks : 1);
+        var fits = slotFits(index, total ? blocks : 1);
         var on = index === timeIndex ? " is-on" : "";
-        if (taken) return '<button type="button" class="bk-slot is-taken" disabled>Taken</button>';
         if (!fits || !total) return '<button type="button" class="bk-slot is-short" disabled>' + time + '</button>';
         return '<button type="button" class="bk-slot' + on + '" data-time="' + index + '">' + time + '</button>';
       }).join("");
@@ -138,9 +115,18 @@
           total + ' min<br>' + DAYS[day.getDay()] + ' ' + MONTHS[day.getMonth()] + ' ' + day.getDate() + ' at ' + STARTS[timeIndex] + '</p>';
       }
 
+      var requestHref = "";
+      if (timeIndex >= 0 && chosen.length) {
+        var when = DAYS[day.getDay()] + " " + MONTHS[day.getMonth()] + " " + day.getDate() + " at " + STARTS[timeIndex];
+        var requestBody = "Hi, I would like to book: " + chosen.join(", ") + " on " + when + ". Name: ";
+        requestHref = "sms:+14373313532?&body=" + encodeURIComponent(requestBody);
+      }
       var slide = "";
-      if (confirmed) slide = '<div class="slide is-done" role="status"><span class="slide-label">Booked</span></div>';
-      else if (timeIndex >= 0) slide = '<div class="slide" data-slide><div class="slide-fill"></div><span class="slide-label">Slide to confirm</span><div class="slide-knob" data-knob><span></span></div></div>';
+      if (confirmed) {
+        slide = '<div class="bk-sent" role="status"><p>Almost done. Send the text to confirm your visit.</p><div class="bk-sent-actions"><a class="bk-send" href="' + requestHref + '">Send the text</a><a class="ghost" href="tel:+14373313532">Call</a></div></div>';
+      } else if (timeIndex >= 0) {
+        slide = '<div class="slide" data-slide><div class="slide-fill"></div><span class="slide-label">Slide to confirm</span><div class="slide-knob" data-knob><span></span></div></div>';
+      }
 
       var countLine = chosen.length
         ? '<p class="bk-count">' + chosen.length + ' selected, about ' + total + ' min</p>'
@@ -237,15 +223,18 @@
         knob.style.transform = "translateX(" + x + "px)";
         var fill = track.querySelector(".slide-fill");
         if (fill) fill.style.width = (x + 56) + "px";
-        if (x > max * 0.92) {
-          dragging = false;
-          confirmed = true;
-          render();
-        }
+        if (x > max * 0.92) knob.dataset.armed = "1";
       }
       function end() {
         if (!dragging) return;
         dragging = false;
+        if (knob.dataset.armed === "1") {
+          confirmed = true;
+          render();
+          var send = root.querySelector(".bk-send");
+          if (send) window.location.href = send.getAttribute("href");
+          return;
+        }
         knob.style.transform = "";
         var fill = track.querySelector(".slide-fill");
         if (fill) fill.style.width = "0";

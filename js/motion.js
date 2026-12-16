@@ -171,9 +171,11 @@
         img.addEventListener("error", function () { img.remove(); });
         if (img.complete) ready();
       }
-      pill.addEventListener("click", function () {
+      pill.addEventListener("click", function (event) {
+        if (event.target.closest("a")) return;
         var open = pill.classList.toggle("is-open");
-        pill.setAttribute("aria-expanded", open ? "true" : "false");
+        var toggle = pill.querySelector(".morph-kicker");
+        if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
       });
     });
   }
