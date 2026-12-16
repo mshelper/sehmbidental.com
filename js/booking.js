@@ -14,6 +14,16 @@
 
   var STARTS = ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30"];
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function clockLabel(value) {
+    var parts = value.split(":");
+    var hour = parseInt(parts[0], 10);
+    var minute = parts[1];
+    var suffix = hour < 12 ? "AM" : "PM";
+    var shown = hour % 12;
+    if (shown === 0) shown = 12;
+    return shown + ":" + minute + " " + suffix;
+  }
   var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   function icon(name) {
@@ -105,19 +115,19 @@
       var slots = STARTS.map(function (time, index) {
         var fits = slotFits(index, total ? blocks : 1);
         var on = index === timeIndex ? " is-on" : "";
-        if (!fits || !total) return '<button type="button" class="bk-slot is-short" disabled>' + time + '</button>';
-        return '<button type="button" class="bk-slot' + on + '" data-time="' + index + '">' + time + '</button>';
+        if (!fits || !total) return '<button type="button" class="bk-slot is-short" disabled>' + clockLabel(time) + '</button>';
+        return '<button type="button" class="bk-slot' + on + '" data-time="' + index + '">' + clockLabel(time) + '</button>';
       }).join("");
 
       var summary = "";
       if (timeIndex >= 0 && chosen.length) {
         summary = '<p class="bk-summary"><strong>' + chosen.join(", ") + '</strong><br>' +
-          total + ' min<br>' + DAYS[day.getDay()] + ' ' + MONTHS[day.getMonth()] + ' ' + day.getDate() + ' at ' + STARTS[timeIndex] + '</p>';
+          total + ' min<br>' + DAYS[day.getDay()] + ' ' + MONTHS[day.getMonth()] + ' ' + day.getDate() + ' at ' + clockLabel(STARTS[timeIndex]) + '</p>';
       }
 
       var requestHref = "";
       if (timeIndex >= 0 && chosen.length) {
-        var when = DAYS[day.getDay()] + " " + MONTHS[day.getMonth()] + " " + day.getDate() + " at " + STARTS[timeIndex];
+        var when = DAYS[day.getDay()] + " " + MONTHS[day.getMonth()] + " " + day.getDate() + " at " + clockLabel(STARTS[timeIndex]);
         var requestBody = "Hi, I would like to book: " + chosen.join(", ") + " on " + when + ". Name: ";
         requestHref = "sms:+14373313532?&body=" + encodeURIComponent(requestBody);
       }
