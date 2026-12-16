@@ -1,409 +1,268 @@
-/* Demo only. Sliding to confirm does not send a booking and does not contact the clinic.
-   SAMPLE_TAKEN stands in for the clinic schedule until that feed is connected. */
+/* Front end booking demo. Nothing is sent. Sample times only. */
 (function () {
   var SERVICES = [
-    { id: "cleaning", name: "Cleaning", minutes: 30 },
-    { id: "polish", name: "Polish", minutes: 30 },
-    { id: "fluoride", name: "Fluoride", minutes: 30 },
-    { id: "gum", name: "Gum check", minutes: 30 },
-    { id: "screening", name: "Oral cancer screening", minutes: 30 },
-    { id: "night", name: "Night guards", minutes: 30 },
-    { id: "whitening", name: "Whitening", minutes: 30 },
-    { id: "dentist", name: "Dentist on site", minutes: 30 },
-    { id: "checkup", name: "Not sure, checkup", minutes: 30, soft: true }
+    { id: "cleaning", name: "Cleaning", minutes: 30, icon: "spark" },
+    { id: "polish", name: "Polish", minutes: 30, icon: "shine" },
+    { id: "fluoride", name: "Fluoride", minutes: 30, icon: "drop" },
+    { id: "gum", name: "Gum check", minutes: 30, icon: "heart" },
+    { id: "screening", name: "Oral cancer screening", minutes: 30, icon: "search" },
+    { id: "night", name: "Night guards", minutes: 30, icon: "moon" },
+    { id: "whitening", name: "Whitening", minutes: 30, icon: "sun" },
+    { id: "dentist", name: "Dentist on site", minutes: 30, icon: "tooth" },
+    { id: "checkup", name: "Not sure, checkup", minutes: 30, soft: true, icon: "chat" }
   ];
-  var DAY_START = 9 * 60;
-  var DAY_END = 17 * 60;
-  var STEP = 30;
-  var WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  var WEEK_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-  function startOfDay(date) {
-    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  var STARTS = ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30"];
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  function icon(name) {
+    var common = 'width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"';
+    if (name === "shine") return '<svg ' + common + '><circle cx="14" cy="14" r="5"/><path d="M14 4v3M14 21v3M4 14h3M21 14h3M7 7l2 2M19 19l2 2M21 7l-2 2M9 19l-2 2"/></svg>';
+    if (name === "drop") return '<svg ' + common + '><path d="M14 4c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z"/></svg>';
+    if (name === "heart") return '<svg ' + common + '><path d="M14 23s-8-5-8-11a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 6-8 11-8 11z"/></svg>';
+    if (name === "search") return '<svg ' + common + '><circle cx="12" cy="12" r="6"/><path d="M17 17l6 6"/></svg>';
+    if (name === "moon") return '<svg ' + common + '><path d="M16 4a9 9 0 1 0 8 13 7 7 0 1 1-8-13z"/></svg>';
+    if (name === "sun") return '<svg ' + common + '><circle cx="14" cy="14" r="4"/><path d="M14 5v2.5M14 20.5V23M5 14h2.5M20.5 14H23M7.5 7.5l1.8 1.8M18.7 18.7l1.8 1.8M20.5 7.5l-1.8 1.8M9.3 18.7l-1.8 1.8"/></svg>';
+    if (name === "tooth") return '<svg ' + common + '><path d="M9 5c2 0 3 1.5 5 1.5S17 5 19 5c3 0 4 4 3 8-1 4-2 10-4 10s-2-4-4-4-2 4-4 4-3-6-4-10c-1-4 0-8 3-8z"/></svg>';
+    if (name === "chat") return '<svg ' + common + '><path d="M5 6h18v11H11l-4 4v-4H5z"/></svg>';
+    return '<svg ' + common + '><path d="M8 16c1-5 3-9 6-9s5 4 6 9"/><path d="M7 16h14M10 20h8"/></svg>';
   }
 
-  function addDays(date, count) {
-    var next = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-    next.setDate(next.getDate() + count);
-    return next;
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  function iso(date) {
+    return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
   }
 
-  function keyOf(date) {
-    var m = date.getMonth() + 1;
-    var d = date.getDate();
-    return date.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d;
+  function openDays() {
+    var list = [];
+    var cursor = new Date();
+    cursor.setHours(12, 0, 0, 0);
+    var guard = 0;
+    while (list.length < 15 && guard < 28) {
+      var day = cursor.getDay();
+      if (day !== 0 && day !== 6) list.push(new Date(cursor.getTime()));
+      cursor.setDate(cursor.getDate() + 1);
+      guard += 1;
+    }
+    return list;
   }
 
-  function hash(text) {
-    var h = 0;
+  /* Stable sample blocks so the calendar looks partly booked. Not live data. */
+  function blockTaken(dayIso, time) {
+    var n = 0;
+    var key = dayIso + time;
     var i;
-    for (i = 0; i < text.length; i += 1) h = (h * 33 + text.charCodeAt(i)) >>> 0;
-    return h;
+    for (i = 0; i < key.length; i++) n = (n + key.charCodeAt(i) * (i + 3)) % 19;
+    return n < 4;
   }
 
-  function isTaken(dateKey, minutes) {
-    var h = hash(dateKey + ":" + minutes);
-    return h % 5 === 0;
-  }
-
-  function formatTime(minutes) {
-    var h = Math.floor(minutes / 60);
-    var m = minutes % 60;
-    var suffix = h >= 12 ? "PM" : "AM";
-    var hour = h % 12;
-    if (hour === 0) hour = 12;
-    return hour + ":" + (m < 10 ? "0" : "") + m + " " + suffix;
-  }
-
-  function upcomingDays() {
-    var days = [];
-    var cursor = startOfDay(new Date());
-    while (days.length < 6) {
-      if (cursor.getDay() !== 0 && cursor.getDay() !== 6) days.push(new Date(cursor.getTime()));
-      cursor = addDays(cursor, 1);
+  function slotFits(dayIso, startIndex, blocks) {
+    var i;
+    if (startIndex + blocks > STARTS.length) return false;
+    for (i = 0; i < blocks; i++) {
+      if (blockTaken(dayIso, STARTS[startIndex + i])) return false;
     }
-    return days;
+    return true;
   }
 
-  function render(root) {
+  function mount(root) {
     var selected = {};
-    var preset = "";
-    try {
-      var params = new URLSearchParams(window.location.search);
-      preset = params.get("service") || sessionStorage.getItem("sehmbi-service") || "";
-    } catch (err) {
-      preset = "";
-    }
-    if (preset) selected[preset] = true;
-
-    var days = upcomingDays();
+    var step = 1;
     var dayIndex = 0;
-    var chosen = null;
-    var booked = false;
+    var timeIndex = -1;
+    var confirmed = false;
+    var days = openDays();
+    var hash = (location.hash || "").replace("#", "");
+    SERVICES.forEach(function (service) {
+      if (hash === service.id) selected[service.id] = true;
+    });
 
-    root.innerHTML = "";
-    var card = document.createElement("div");
-    card.className = "bk";
-
-    var svcHead = document.createElement("div");
-    svcHead.className = "bk-step";
-    svcHead.innerHTML = '<span>1</span> Choose your service';
-
-    var chips = document.createElement("div");
-    chips.className = "bk-chips";
-    chips.setAttribute("role", "group");
-    chips.setAttribute("aria-label", "Choose your service");
-
-    var total = document.createElement("p");
-    total.className = "bk-total";
-
-    var timeHead = document.createElement("div");
-    timeHead.className = "bk-step";
-    timeHead.innerHTML = '<span>2</span> Pick a date and time';
-
-    var dates = document.createElement("div");
-    dates.className = "bk-dates";
-    dates.setAttribute("role", "tablist");
-    dates.setAttribute("aria-label", "Dates");
-
-    var times = document.createElement("div");
-    times.className = "bk-times";
-
-    var summary = document.createElement("p");
-    summary.className = "bk-summary";
-    summary.setAttribute("aria-live", "polite");
-
-    var slide = document.createElement("div");
-    slide.className = "slide";
-    slide.setAttribute("role", "slider");
-    slide.tabIndex = 0;
-    slide.setAttribute("aria-valuemin", "0");
-    slide.setAttribute("aria-valuemax", "100");
-    slide.setAttribute("aria-valuenow", "0");
-    slide.setAttribute("aria-label", "Slide to confirm");
-    slide.innerHTML = '<div class="slide-fill"></div><div class="slide-label">Slide to confirm</div><div class="slide-knob" aria-hidden="true"><span></span></div>';
-
-    function chosenList() {
-      return SERVICES.filter(function (item) { return selected[item.id]; });
-    }
-
-    function duration() {
-      return chosenList().reduce(function (sum, item) { return sum + item.minutes; }, 0);
+    function minutes() {
+      var total = 0;
+      SERVICES.forEach(function (service) {
+        if (selected[service.id]) total += service.minutes;
+      });
+      return total;
     }
 
     function names() {
-      var list = chosenList();
-      if (!list.length) return "";
-      if (list.length === 1) return list[0].name;
-      if (list.length === 2) return list[0].name + " + " + list[1].name;
-      return list.slice(0, -1).map(function (item) { return item.name; }).join(", ") + " + " + list[list.length - 1].name;
+      return SERVICES.filter(function (service) { return selected[service.id]; }).map(function (service) { return service.name; });
     }
 
-    function fits(dateKey, start, minutes) {
-      if (!minutes) return false;
-      var t;
-      for (t = start; t < start + minutes; t += STEP) {
-        if (t < DAY_START || t + STEP > DAY_END) return false;
-        if (isTaken(dateKey, t)) return false;
-      }
-      return true;
+    function paintSteps() {
+      document.querySelectorAll("[data-step-label]").forEach(function (item) {
+        var on = item.getAttribute("data-step-label") === String(step);
+        item.classList.toggle("is-on", on);
+      });
     }
 
-    function paintTotal() {
-      var mins = duration();
-      var label = names();
-      if (!mins) {
-        total.textContent = "Each service is 30 min. Pick one or more.";
-        return;
-      }
-      total.textContent = label + " = " + mins + " min";
-    }
-
-    function paintSummary() {
+    function render() {
+      var strip = root.querySelector("[data-dates]");
+      var keepScroll = strip ? strip.scrollLeft : 0;
+      var total = minutes();
+      var blocks = Math.max(1, total / 30);
       var day = days[dayIndex];
-      var mins = duration();
-      if (booked && chosen) {
-        summary.textContent = names() + ", " + mins + " min, " + WEEK[day.getDay()] + " " + day.getDate() + " " + MONTH_SHORT[day.getMonth()] + " at " + formatTime(chosen) + ".";
-        return;
+      var dayIso = iso(day);
+      var chosen = names();
+      var serviceCards = SERVICES.map(function (service) {
+        var on = selected[service.id] ? " is-on" : "";
+        var soft = service.soft ? " is-soft" : "";
+        return '<button type="button" class="bk-svc' + on + soft + '" data-id="' + service.id + '" aria-pressed="' + (selected[service.id] ? "true" : "false") + '">' +
+          icon(service.icon) +
+          '<span><strong>' + service.name + '</strong><em>30 min</em></span></button>';
+      }).join("");
+
+      var dateButtons = days.map(function (date, index) {
+        var on = index === dayIndex ? " is-on" : "";
+        return '<button type="button" class="bk-date' + on + '" data-day="' + index + '">' +
+          '<span class="bk-dow">' + DAYS[date.getDay()] + '</span>' +
+          '<span class="bk-num">' + date.getDate() + '</span>' +
+          '<span class="bk-mon">' + MONTHS[date.getMonth()] + '</span></button>';
+      }).join("");
+
+      var slots = STARTS.map(function (time, index) {
+        var taken = blockTaken(dayIso, time);
+        var fits = !taken && slotFits(dayIso, index, total ? blocks : 1);
+        var on = index === timeIndex ? " is-on" : "";
+        if (taken) return '<button type="button" class="bk-slot is-taken" disabled>Taken</button>';
+        if (!fits || !total) return '<button type="button" class="bk-slot is-short" disabled>' + time + '</button>';
+        return '<button type="button" class="bk-slot' + on + '" data-time="' + index + '">' + time + '</button>';
+      }).join("");
+
+      var summary = "";
+      if (timeIndex >= 0 && chosen.length) {
+        summary = '<p class="bk-summary"><strong>' + chosen.join(", ") + '</strong><br>' +
+          total + ' min<br>' + DAYS[day.getDay()] + ' ' + MONTHS[day.getMonth()] + ' ' + day.getDate() + ' at ' + STARTS[timeIndex] + '</p>';
       }
-      if (!mins) {
-        summary.textContent = "Your booking will show here.";
-        return;
-      }
-      if (chosen == null) {
-        summary.textContent = names() + ", " + mins + " min. Choose a time that fits.";
-        return;
-      }
-      summary.textContent = names() + ", " + mins + " min, " + WEEK[day.getDay()] + " " + day.getDate() + " " + MONTH[day.getMonth()] + " at " + formatTime(chosen) + ".";
+
+      var slide = "";
+      if (confirmed) slide = '<div class="slide is-done" role="status"><span class="slide-label">Booked</span></div>';
+      else if (timeIndex >= 0) slide = '<div class="slide" data-slide><div class="slide-fill"></div><span class="slide-label">Slide to confirm</span><div class="slide-knob" data-knob><span></span></div></div>';
+
+      root.innerHTML =
+        '<div class="bk">' +
+          '<div class="bk-viewport">' +
+            '<div class="bk-track" data-step="' + step + '">' +
+              '<div class="bk-pane">' +
+                '<p class="bk-kicker">Step 1</p>' +
+                '<div class="bk-services">' + serviceCards + '</div>' +
+                '<p class="bk-total">' + (total ? chosen.join(", ") + ". " + total + " min" : "Select one or more. Each visit block is 30 min.") + '</p>' +
+                '<button type="button" class="bk-next" data-next ' + (total ? '' : 'disabled') + '>Next</button>' +
+              '</div>' +
+              '<div class="bk-pane">' +
+                '<p class="bk-kicker"><button type="button" class="bk-back" data-back>Back</button> Step 2</p>' +
+                '<div class="bk-dates" data-dates>' + dateButtons + '</div>' +
+                '<div class="bk-grid">' + slots + '</div>' +
+                summary +
+                slide +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      paintSteps();
+      var nextStrip = root.querySelector("[data-dates]");
+      if (nextStrip && keepScroll) nextStrip.scrollLeft = keepScroll;
+      var view = root.querySelector(".bk-viewport");
+      var panes = root.querySelectorAll(".bk-pane");
+      if (view && panes[step - 1]) view.style.height = panes[step - 1].offsetHeight + "px";
+      root.querySelectorAll(".bk-svc").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var id = button.getAttribute("data-id");
+          if (selected[id]) delete selected[id];
+          else selected[id] = true;
+          timeIndex = -1;
+          confirmed = false;
+          render();
+        });
+      });
+      var next = root.querySelector("[data-next]");
+      if (next) next.addEventListener("click", function () {
+        if (!minutes()) return;
+        step = 2;
+        render();
+      });
+      var back = root.querySelector("[data-back]");
+      if (back) back.addEventListener("click", function () {
+        step = 1;
+        confirmed = false;
+        render();
+      });
+      root.querySelectorAll("[data-day]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          dayIndex = parseInt(button.getAttribute("data-day"), 10);
+          timeIndex = -1;
+          confirmed = false;
+          render();
+          var strip = root.querySelector("[data-dates]");
+          var current = strip && strip.querySelector(".is-on");
+          if (current) current.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" });
+        });
+      });
+      root.querySelectorAll("[data-time]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          timeIndex = parseInt(button.getAttribute("data-time"), 10);
+          confirmed = false;
+          render();
+        });
+      });
+      var knob = root.querySelector("[data-knob]");
+      if (knob && timeIndex >= 0) bindSlide(root.querySelector("[data-slide]"), knob);
     }
 
-    function paintTimes() {
-      times.innerHTML = "";
-      var day = days[dayIndex];
-      var dateKey = keyOf(day);
-      var mins = duration();
-      var label = document.createElement("p");
-      label.className = "bk-when";
-      label.textContent = WEEK[day.getDay()] + ", " + MONTH[day.getMonth()] + " " + day.getDate();
-      times.appendChild(label);
-      var grid = document.createElement("div");
-      grid.className = "bk-grid";
-      var start;
-      for (start = DAY_START; start < DAY_END; start += STEP) {
-        var button = document.createElement("button");
-        button.type = "button";
-        button.className = "bk-slot";
-        var taken = isTaken(dateKey, start);
-        var ok = fits(dateKey, start, mins);
-        if (taken) {
-          button.disabled = true;
-          button.className += " is-taken";
-          button.innerHTML = "<s>" + formatTime(start) + "</s> <small>Taken</small>";
-        } else if (!ok) {
-          button.disabled = true;
-          button.className += " is-short";
-          button.textContent = formatTime(start);
-          button.setAttribute("aria-label", formatTime(start) + ", not enough time");
-        } else {
-          button.textContent = formatTime(start);
-          if (chosen === start) button.className += " is-on";
-          button.setAttribute("aria-pressed", chosen === start ? "true" : "false");
-          (function (value) {
-            button.addEventListener("click", function () {
-              if (booked) return;
-              chosen = value;
-              paintTimes();
-              paintSummary();
-            });
-          })(start);
+    function bindSlide(track, knob) {
+      var dragging = false;
+      var origin = 0;
+      var max = 0;
+      function point(event) {
+        return event.touches ? event.touches[0].clientX : event.clientX;
+      }
+      function move(event) {
+        if (!dragging) return;
+        var x = Math.max(0, Math.min(max, point(event) - origin));
+        knob.style.transform = "translateX(" + x + "px)";
+        var fill = track.querySelector(".slide-fill");
+        if (fill) fill.style.width = (x + 56) + "px";
+        if (x > max * 0.92) {
+          dragging = false;
+          confirmed = true;
+          render();
         }
-        grid.appendChild(button);
       }
-      times.appendChild(grid);
-    }
-
-    function paintDates() {
-      dates.innerHTML = "";
-      days.forEach(function (day, index) {
-        var button = document.createElement("button");
-        button.type = "button";
-        button.className = "bk-date" + (index === dayIndex ? " is-on" : "");
-        button.setAttribute("role", "tab");
-        button.setAttribute("aria-selected", index === dayIndex ? "true" : "false");
-        button.innerHTML = '<span class="bk-dow">' + WEEK_SHORT[day.getDay()] + '</span><span class="bk-num">' + day.getDate() + "</span>";
-        button.addEventListener("click", function () {
-          if (booked) return;
-          dayIndex = index;
-          chosen = null;
-          paintDates();
-          paintTimes();
-          paintSummary();
-        });
-        dates.appendChild(button);
+      function end() {
+        if (!dragging) return;
+        dragging = false;
+        knob.style.transform = "";
+        var fill = track.querySelector(".slide-fill");
+        if (fill) fill.style.width = "0";
+      }
+      knob.addEventListener("pointerdown", function (event) {
+        dragging = true;
+        max = track.clientWidth - 64;
+        origin = event.clientX - (knob.getBoundingClientRect().left - track.getBoundingClientRect().left);
+        knob.setPointerCapture(event.pointerId);
       });
+      knob.addEventListener("pointermove", move);
+      knob.addEventListener("pointerup", end);
+      knob.addEventListener("pointercancel", end);
     }
 
-    function paintChips() {
-      chips.innerHTML = "";
-      SERVICES.forEach(function (item) {
-        var button = document.createElement("button");
-        button.type = "button";
-        button.className = "bk-chip" + (selected[item.id] ? " is-on" : "") + (item.soft ? " is-soft" : "");
-        button.setAttribute("aria-pressed", selected[item.id] ? "true" : "false");
-        button.textContent = item.name;
-        button.addEventListener("click", function () {
-          if (booked) return;
-          selected[item.id] = !selected[item.id];
-          chosen = null;
-          paintChips();
-          paintTotal();
-          paintTimes();
-          paintSummary();
-        });
-        chips.appendChild(button);
+    document.querySelectorAll("[data-book-service]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var id = button.getAttribute("data-book-service");
+        selected[id] = true;
+        step = 1;
+        confirmed = false;
+        render();
+        var dest = document.getElementById("book");
+        if (dest) dest.scrollIntoView({ behavior: "auto", block: "start" });
       });
-    }
-
-    function setSlide(progress, bouncing) {
-      var fill = slide.querySelector(".slide-fill");
-      var knob = slide.querySelector(".slide-knob");
-      var label = slide.querySelector(".slide-label");
-      progress = Math.max(0, Math.min(1, progress));
-      fill.style.width = (progress * 100) + "%";
-      knob.style.left = "calc(" + (progress * 100) + "% - " + (progress * 64) + "px)";
-      slide.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
-      if (!bouncing) label.textContent = progress > 0.08 ? "" : "Slide to confirm";
-    }
-
-    function finish() {
-      booked = true;
-      slide.classList.add("is-done");
-      slide.querySelector(".slide-label").textContent = "Booked";
-      slide.setAttribute("aria-valuenow", "100");
-      setSlide(1);
-      paintSummary();
-      chips.querySelectorAll("button").forEach(function (button) { button.disabled = true; });
-    }
-
-    function release(progress) {
-      if (booked) return;
-      if (progress >= 0.92 && duration() && chosen != null) {
-        finish();
-        return;
-      }
-      var start = progress;
-      var t0 = performance.now();
-      function back(now) {
-        var t = Math.min(1, (now - t0) / 420);
-        var bounce = Math.sin(t * Math.PI * 2.2) * (1 - t) * 0.08;
-        setSlide(start * (1 - t) + bounce, true);
-        if (t < 1) requestAnimationFrame(back);
-        else setSlide(0);
-      }
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setSlide(0);
-      else requestAnimationFrame(back);
-    }
-
-    var dragging = false;
-    var origin = 0;
-
-    function point(event) {
-      var touch = event.touches ? event.touches[0] : event;
-      var rect = slide.getBoundingClientRect();
-      return (touch.clientX - rect.left) / rect.width;
-    }
-
-    slide.addEventListener("pointerdown", function (event) {
-      if (booked || !duration() || chosen == null) return;
-      dragging = true;
-      slide.setPointerCapture(event.pointerId);
-      origin = point(event);
-      setSlide(origin);
-    });
-    slide.addEventListener("pointermove", function (event) {
-      if (!dragging) return;
-      setSlide(point(event));
-    });
-    slide.addEventListener("pointerup", function (event) {
-      if (!dragging) return;
-      dragging = false;
-      release(point(event));
-    });
-    slide.addEventListener("pointercancel", function () {
-      dragging = false;
-      release(0);
-    });
-    slide.addEventListener("keydown", function (event) {
-      if (booked) return;
-      var now = Number(slide.getAttribute("aria-valuenow")) / 100;
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        now = Math.min(1, now + 0.1);
-        setSlide(now);
-        if (now >= 0.92) finish();
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        setSlide(Math.max(0, now - 0.1));
-      } else if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        if (duration() && chosen != null) finish();
-      }
     });
 
-    paintChips();
-    paintTotal();
-    paintDates();
-    paintTimes();
-    paintSummary();
-    card.appendChild(svcHead);
-    card.appendChild(chips);
-    card.appendChild(total);
-    card.appendChild(timeHead);
-    card.appendChild(dates);
-    card.appendChild(times);
-    card.appendChild(summary);
-    card.appendChild(slide);
-    root.appendChild(card);
-
-    root._preselect = function (id) {
-      if (booked) return;
-      if (!SERVICES.some(function (item) { return item.id === id; })) return;
-      selected[id] = true;
-      chosen = null;
-      paintChips();
-      paintTotal();
-      paintTimes();
-      paintSummary();
-    };
+    render();
   }
 
-  var mounts = [];
-  document.querySelectorAll("[data-booking]").forEach(function (root) {
-    render(root);
-    mounts.push(root);
-  });
-
-  window.SehmbiBooking = {
-    preselect: function (id) {
-      try { sessionStorage.setItem("sehmbi-service", id); } catch (err) {}
-      mounts.forEach(function (root) {
-        if (root._preselect) root._preselect(id);
-      });
-    }
-  };
-
-  document.addEventListener("click", function (event) {
-    var button = event.target.closest("[data-book-service]");
-    if (!button) return;
-    var id = button.getAttribute("data-book-service");
-    window.SehmbiBooking.preselect(id);
-    var dest = document.getElementById("book");
-    if (!dest) return;
-    event.preventDefault();
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (window.lenis && !reduce) window.lenis.scrollTo(dest, { offset: -72 });
-    else dest.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  });
+  document.querySelectorAll("[data-booking]").forEach(mount);
 })();

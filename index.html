@@ -28,7 +28,7 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="/" aria-label="Sehmbi Dental Hygiene, home">
-          <img src="/img/logo-word.webp" alt="Sehmbi Dental Hygiene" width="555" height="282">
+          <img src="/img/logo-word.webp" alt="Sehmbi Dental Hygiene" width="555" height="330">
         </a>
         <nav class="links" aria-label="Primary">
           <a href="#services">Services</a>
@@ -81,40 +81,34 @@
       </section>
 
       <section class="why" id="why">
-        <div class="wrap" style="position:relative">
-          <svg class="why-svg" viewBox="0 0 40 640" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="gold-thread" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#e8cf8a"/>
-                <stop offset="1" stop-color="#9c7426"/>
-              </linearGradient>
-            </defs>
-            <path id="gold-path" d="M20 0 C 28 80, 8 140, 20 210 S 34 320, 20 400 S 6 520, 20 640"/>
-          </svg>
-          <div class="why-head">
-            <p class="eyebrow">Why Sehmbi</p>
-            <h2 class="serif">Your smile's best friend, every visit.</h2>
-          </div>
-          <div class="why-layout">
-            <article class="why-card">
-              <img src="/img/why-gentle.webp" alt="" width="405" height="405">
-              <div>
-                <h3>Gentle and compassionate care</h3>
-                <p>A soft touch and a calm pace, so you feel relaxed in the chair.</p>
+        <div class="wrap">
+          <h2 class="serif">Your smile's best friend.</h2>
+          <div class="folder-row">
+            <article class="folder">
+              <div class="folder-back">
+                <img src="/img/why-gentle.webp" alt="" width="405" height="405">
+              </div>
+              <div class="folder-face">
+                <h3>Gentle care</h3>
+                <p>A calm pace in the chair.</p>
               </div>
             </article>
-            <article class="why-card">
-              <img src="/img/why-personal.webp" alt="" width="390" height="390">
-              <div>
-                <h3>Personalized treatment</h3>
-                <p>Care planned around your teeth, your gums and your goals.</p>
+            <article class="folder teal">
+              <div class="folder-back">
+                <img src="/img/why-personal.webp" alt="" width="390" height="390">
+              </div>
+              <div class="folder-face">
+                <h3>Personalized</h3>
+                <p>Care shaped around you.</p>
               </div>
             </article>
-            <article class="why-card">
-              <img src="/img/why-family.webp" alt="" width="390" height="390">
-              <div>
-                <h3>Family friendly environment</h3>
-                <p>A warm, welcoming place for kids, parents and grandparents.</p>
+            <article class="folder">
+              <div class="folder-back">
+                <img src="/img/why-family.webp" alt="" width="390" height="390">
+              </div>
+              <div class="folder-face">
+                <h3>Family friendly</h3>
+                <p>Welcome for every age.</p>
               </div>
             </article>
           </div>
@@ -134,7 +128,7 @@
                 <button class="book-this" type="button" data-book-service="cleaning">Book this</button>
               </div>
             </article>
-            <article class="svc" data-fx="shimmer">
+            <article class="svc" data-fx="sweep">
               <img src="/img/tooth-polish.webp" alt="" width="420" height="394">
               <div class="svc-copy">
                 <h3>Polish</h3>
@@ -150,7 +144,7 @@
                 <button class="book-this" type="button" data-book-service="fluoride">Book this</button>
               </div>
             </article>
-            <article class="svc" data-fx="scan">
+            <article class="svc" data-fx="pulse">
               <img src="/img/tooth-gum.webp" alt="" width="315" height="315">
               <div class="svc-copy">
                 <h3>Gum check</h3>
@@ -182,7 +176,7 @@
                 <button class="book-this" type="button" data-book-service="whitening">Book this</button>
               </div>
             </article>
-            <article class="svc" data-fx="scan">
+            <article class="svc" data-fx="lift">
               <img src="/img/tooth-dentist.webp" alt="" width="402" height="440">
               <div class="svc-copy">
                 <h3>Dentist on site</h3>
@@ -196,19 +190,11 @@
 
       <section class="visit-kit" id="every-visit">
         <div class="wrap">
-          <p class="eyebrow">Included with every appointment</p>
-          <h2 class="serif">Every visit includes</h2>
           <article class="kit-card" data-tilt>
             <img src="/img/kit.webp" alt="Toothbrush, toothpaste and floss" width="640" height="640">
             <div>
-              <p class="serif" style="font-style:italic;font-size:1.3rem;color:#cfe3df;margin:0">Complimentary</p>
-              <h3>Toothbrush, toothpaste and floss</h3>
-              <p>Everything you need to keep your smile fresh between visits. For every patient, at every visit.</p>
-              <div class="pills">
-                <span>Toothbrush</span>
-                <span>Toothpaste</span>
-                <span>Floss</span>
-              </div>
+              <p class="eyebrow">Every visit</p>
+              <p class="kit-line">Free toothbrush, toothpaste and floss at every visit.</p>
             </div>
           </article>
         </div>
@@ -219,9 +205,8 @@
           <p class="eyebrow">Book online</p>
           <h2 class="serif">Pick a time that works for you.</h2>
           <ol class="steps">
-            <li><span>1</span> Choose your service</li>
-            <li><span>2</span> Pick a date and time</li>
-            <li><span>3</span> Slide to confirm</li>
+            <li data-step-label="1"><span>1</span> Choose your service</li>
+            <li data-step-label="2"><span>2</span> Date and time</li>
           </ol>
           <div data-booking></div>
           <p class="text-us">No answer? Text us at <a href="sms:+14373313532">437 331 3532</a></p>
@@ -236,29 +221,28 @@
         <div class="wrap">
           <div class="map-stage">
             <div class="clinic-map" data-lat="43.5768133" data-lng="-79.6122009" role="region" aria-label="Map of Unit 201, 2444 Hurontario Street, Mississauga"></div>
-            <div class="visit-card">
-              <p class="eyebrow">Visit us</p>
-              <h2 class="serif">Unit 201, 2444 Hurontario Street</h2>
-              <p>Mississauga, ON</p>
-              <p>We speak English, Punjabi, Hindi and Urdu.</p>
-              <p><a class="glass" href="https://www.google.com/maps/dir/?api=1&amp;destination=Unit%20201%2C%202444%20Hurontario%20Street%2C%20Mississauga%2C%20ON" target="_blank" rel="noopener noreferrer">Get directions</a></p>
-              <p><a href="tel:+14373313532">437 331 3532</a></p>
-            </div>
+            <aside class="map-card">
+              <button class="map-x" type="button" aria-label="Hide clinic card">x</button>
+              <p class="map-name">Sehmbi Dental Hygiene</p>
+              <p class="map-addr">Unit 201, 2444 Hurontario Street, Mississauga, ON</p>
+              <div class="map-actions">
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Unit%20201%2C%202444%20Hurontario%20Street%2C%20Mississauga%2C%20ON" target="_blank" rel="noopener noreferrer">Directions</a>
+                <a href="tel:+14373313532">Call</a>
+              </div>
+            </aside>
+            <button class="map-reopen" type="button" hidden>Clinic info</button>
           </div>
         </div>
       </section>
     </main>
     <footer class="site-footer">
       <div class="wrap foot">
-        <span>Sehmbi Dental Hygiene</span>
-        <a href="tel:+14373313532">437 331 3532</a>
-        <span>Unit 201, 2444 Hurontario Street, Mississauga, ON</span>
-        <span>English, Punjabi, Hindi and Urdu</span>
+        <p class="foot-name">Sehmbi Dental Hygiene</p>
+        <p>Unit 201, 2444 Hurontario Street, Mississauga, ON</p>
+        <p>&copy; 2026 Sehmbi Dental Hygiene. All rights reserved.</p>
       </div>
       <p class="disclaimer wrap">Ramneek Sehmbi is a registered dental hygienist and is not a specialist.</p>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
     <script src="/js/motion.js" defer></script>
     <script src="/js/booking.js" defer></script>
   </body>

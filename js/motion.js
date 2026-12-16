@@ -1,4 +1,4 @@
-/* Scroll, glass, and map motion. Nothing here is sent. */
+/* Native scroll only. Nothing here is sent. */
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(pointer: fine)").matches;
@@ -8,18 +8,16 @@
     el.dataset.ready = "1";
     var lat = parseFloat(el.getAttribute("data-lat"));
     var lng = parseFloat(el.getAttribute("data-lng"));
-    var narrow = window.innerWidth < 800;
-    var map = window.L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView([lat, lng], narrow ? 15 : 16);
-    if (narrow) map.panBy([0, 150], { animate: false });
+    var map = window.L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView([lat, lng], 16);
     window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap",
       maxZoom: 19
     }).addTo(map);
     var icon = window.L.divIcon({
       className: "pin-wrap",
-      html: '<div class="gold-pin"><i class="pin-glow"></i><span></span><em>Unit 201</em></div>',
-      iconSize: [96, 72],
-      iconAnchor: [48, 58]
+      html: '<div class="gold-pin"><i class="pin-glow"></i><span></span></div>',
+      iconSize: [58, 58],
+      iconAnchor: [29, 29]
     });
     window.L.marker([lat, lng], { icon: icon, keyboard: false, alt: "Unit 201, 2444 Hurontario Street" }).addTo(map);
     setTimeout(function () { map.invalidateSize(); }, 200);
@@ -57,90 +55,83 @@
         arm(entry.target);
         observer.unobserve(entry.target);
       });
-    }, { rootMargin: "300px" });
+    }, { rootMargin: "240px" });
     maps.forEach(function (el) { observer.observe(el); });
   }
 
-  watchMaps();
-
-  var path = document.querySelector("#gold-path");
-  var why = document.querySelector("#why");
-  var cards = document.querySelectorAll(".why-card");
-  var length = 0;
-  if (path) {
-    length = path.getTotalLength();
-    path.style.strokeDasharray = String(length);
-    path.style.strokeDashoffset = reduce ? "0" : String(length);
+  function watchFolders() {
+    var folders = document.querySelectorAll(".folder");
+    if (!folders.length) return;
+    if (reduce || !("IntersectionObserver" in window)) {
+      folders.forEach(function (el) { el.classList.add("is-open"); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-open");
+      });
+    }, { threshold: 0.55 });
+    folders.forEach(function (el) { observer.observe(el); });
   }
 
-  function drawThread() {
-    if (!path || !why || reduce) return;
-    var rect = why.getBoundingClientRect();
-    var view = window.innerHeight || 800;
-    var progress = (view * 0.85 - rect.top) / (rect.height * 0.9);
-    if (progress < 0) progress = 0;
-    if (progress > 1) progress = 1;
-    path.style.strokeDashoffset = String(length * (1 - progress));
-    cards.forEach(function (card, index) {
-      card.classList.toggle("is-in", progress > (index + 0.2) / cards.length);
+  function watchServices() {
+    var cards = document.querySelectorAll(".svc");
+    if (!cards.length) return;
+    cards.forEach(function (el, i) { el.style.setProperty("--i", String(i % 4)); });
+    function play(el) {
+      el.classList.add("is-in");
+      if (!reduce) el.classList.add("is-live");
+    }
+    if (!("IntersectionObserver" in window)) {
+      cards.forEach(play);
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        play(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.35 });
+    cards.forEach(function (el) { observer.observe(el); });
+  }
+
+  function bindMapCards() {
+    document.querySelectorAll(".map-stage").forEach(function (stage) {
+      var card = stage.querySelector(".map-card");
+      var reopen = stage.querySelector(".map-reopen");
+      var close = stage.querySelector(".map-x");
+      if (!card || !reopen || !close) return;
+      close.addEventListener("click", function () {
+        card.hidden = true;
+        reopen.hidden = false;
+      });
+      reopen.addEventListener("click", function () {
+        card.hidden = false;
+        reopen.hidden = true;
+      });
     });
-    var pin = document.querySelector(".pin-glow");
-    if (pin) pin.classList.toggle("is-lit", progress > 0.92);
   }
 
-  if (!reduce && path) {
-    cards.forEach(function (card) { card.classList.remove("is-in"); });
-    window.addEventListener("scroll", drawThread, { passive: true });
-    drawThread();
-  } else {
-    cards.forEach(function (card) { card.classList.add("is-in"); });
-  }
-
-  if (reduce) return;
-
-  if (window.gsap && window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
-  if (window.gsap) {
-    window.gsap.from(".svc", {
-      y: 36,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.06,
-      ease: "power3.out",
-      scrollTrigger: window.ScrollTrigger ? { trigger: ".svc-grid", start: "top 80%" } : undefined
-    });
-  }
-
-  import("https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm").then(function (mod) {
-    var Lenis = mod.default;
-    if (!Lenis || !window.ScrollTrigger) return;
-    var lenis = new Lenis({ autoRaf: true });
-    lenis.on("scroll", window.ScrollTrigger.update);
-    window.lenis = lenis;
-  }).catch(function () {});
-
-  if (fine) {
+  function bindTilt() {
+    if (!fine || reduce) return;
     document.querySelectorAll("[data-tilt]").forEach(function (card) {
       card.addEventListener("pointermove", function (event) {
         var rect = card.getBoundingClientRect();
-        var px = (event.clientX - rect.left) / rect.width - 0.5;
-        var py = (event.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = "rotateX(" + (-py * 7).toFixed(2) + "deg) rotateY(" + (px * 9).toFixed(2) + "deg)";
-        card.style.setProperty("--mx", ((px + 0.5) * 100).toFixed(1) + "%");
-        card.style.setProperty("--my", ((py + 0.5) * 100).toFixed(1) + "%");
+        var x = (event.clientX - rect.left) / rect.width - 0.5;
+        var y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = "rotateX(" + (-y * 8).toFixed(2) + "deg) rotateY(" + (x * 10).toFixed(2) + "deg)";
       });
       card.addEventListener("pointerleave", function () {
         card.style.transform = "";
       });
     });
-    var glass = document.querySelector(".glass");
-    if (glass) {
-      glass.addEventListener("pointermove", function (event) {
-        var rect = glass.getBoundingClientRect();
-        var x = ((event.clientX - rect.left) / rect.width) * 100;
-        var y = ((event.clientY - rect.top) / rect.height) * 100;
-        glass.style.setProperty("--gx", x.toFixed(1) + "%");
-        glass.style.setProperty("--gy", y.toFixed(1) + "%");
-      });
-    }
   }
+
+  watchMaps();
+  watchFolders();
+  watchServices();
+  bindMapCards();
+  bindTilt();
 })();
