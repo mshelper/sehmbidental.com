@@ -31,44 +31,45 @@
         <a class="brand" href="/" aria-label="Sehmbi Dental Hygiene, home">
           <img src="/img/logo-word.webp" alt="Sehmbi Dental Hygiene" width="555" height="330">
         </a>
-        <nav class="links" aria-label="Primary">
+        <nav class="links" id="site-nav" aria-label="Primary">
           <a href="/#services">Services</a>
-          <a href="/#every-visit">Every visit</a>
           <a href="/#why">Why us</a>
+          <a href="/#meet">Meet</a>
+          <a href="/#every-visit">Every visit</a>
           <a href="/book" aria-current="page">Book</a>
           <a href="#visit">Visit</a>
         </nav>
         <a class="phone-link" href="tel:+14373313532">437 331 3532</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-bars" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
       </div>
     </header>
     <main>
       <section class="booking" id="book">
         <div class="wrap book-wrap">
           <p class="eyebrow">Book online</p>
-          <h1 class="serif">Pick a time that works for you.</h1>
-          <ol class="steps">
-            <li data-step-label="1"><span>1</span> Choose your service</li>
-            <li data-step-label="2"><span>2</span> Date and time</li>
-          </ol>
+          <h1 class="serif">Book your visit</h1>
           <div data-booking></div>
-          <p class="text-us">No answer? Text us at <a href="sms:+14373313532">437 331 3532</a></p>
-          <div class="pair">
-            <a class="ghost" href="tel:+14373313532">Call</a>
-            <a class="ghost" href="sms:+14373313532">Text</a>
-          </div>
         </div>
       </section>
       <section class="visit-map" id="visit">
         <div class="wrap">
-          <div class="map-stage">
+          <p class="eyebrow">Visit us</p>
+          <h2 class="serif">Find the clinic</h2>
+          <div class="map-stage is-locked">
             <div class="clinic-map" data-lat="43.5768133" data-lng="-79.6122009" role="region" aria-label="Map of Unit 201, 2444 Hurontario Street, Mississauga"></div>
+            <button class="map-lock" type="button">Tap to move map</button>
             <aside class="map-card">
-              <button class="map-x" type="button" aria-label="Hide clinic card">x</button>
-              <p class="map-name">Sehmbi Dental Hygiene</p>
-              <p class="map-addr">Unit 201, 2444 Hurontario Street, Mississauga, ON</p>
+              <div class="map-head">
+                <p class="map-name">Unit 201, 2444 Hurontario Street</p>
+                <button class="map-x" type="button" aria-label="Hide clinic card">x</button>
+              </div>
+              <p class="map-addr">Mississauga ON</p>
               <div class="map-actions">
-                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Unit%20201%2C%202444%20Hurontario%20Street%2C%20Mississauga%2C%20ON" target="_blank" rel="noopener noreferrer">Directions</a>
-                <a href="tel:+14373313532">Call</a>
+                <a class="map-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Unit%20201%2C%202444%20Hurontario%20Street%2C%20Mississauga%2C%20ON" target="_blank" rel="noopener noreferrer">Directions</a>
+                <a class="map-call" href="tel:+14373313532">Call</a>
               </div>
             </aside>
             <button class="map-reopen" type="button" hidden>Clinic info</button>
@@ -78,11 +79,14 @@
     </main>
     <footer class="site-footer">
       <div class="wrap foot">
-        <p class="foot-name"><a href="/">Sehmbi Dental Hygiene</a></p>
-        <p>Unit 201, 2444 Hurontario Street, Mississauga, ON</p>
-        <p>&copy; 2026 Sehmbi Dental Hygiene. All rights reserved.</p>
+        <a class="foot-logo" href="/" aria-label="Sehmbi Dental Hygiene, home">
+          <img src="/img/logo-word.webp" alt="Sehmbi Dental Hygiene" width="555" height="330">
+        </a>
+        <p>Unit 201, 2444 Hurontario Street<br>Mississauga ON</p>
+        <p class="foot-copy">&copy; All rights reserved.</p>
+        <span class="foot-rule" aria-hidden="true"></span>
+        <p class="disclaimer">Ramneek Sehmbi is a registered dental hygienist and is not a specialist.</p>
       </div>
-      <p class="disclaimer wrap">Ramneek Sehmbi is a registered dental hygienist and is not a specialist.</p>
     </footer>
     <script src="/js/motion.js" defer></script>
     <script src="/js/booking.js" defer></script>

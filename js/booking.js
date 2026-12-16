@@ -110,8 +110,9 @@
         var on = selected[service.id] ? " is-on" : "";
         var soft = service.soft ? " is-soft" : "";
         return '<button type="button" class="bk-svc' + on + soft + '" data-id="' + service.id + '" aria-pressed="' + (selected[service.id] ? "true" : "false") + '">' +
+          '<span class="bk-check" aria-hidden="true"></span>' +
           icon(service.icon) +
-          '<span><strong>' + service.name + '</strong><em>30 min</em></span></button>';
+          '<strong>' + service.name + '</strong></button>';
       }).join("");
 
       var dateButtons = days.map(function (date, index) {
@@ -141,15 +142,26 @@
       if (confirmed) slide = '<div class="slide is-done" role="status"><span class="slide-label">Booked</span></div>';
       else if (timeIndex >= 0) slide = '<div class="slide" data-slide><div class="slide-fill"></div><span class="slide-label">Slide to confirm</span><div class="slide-knob" data-knob><span></span></div></div>';
 
+      var countLine = chosen.length
+        ? '<p class="bk-count">' + chosen.length + ' selected, about ' + total + ' min</p>'
+        : '';
+      var phoneRow =
+        '<div class="bk-contact">' +
+          '<a href="tel:+14373313532">Call 437-331-3532</a>' +
+          '<a href="sms:+14373313532">Text 437-331-3532</a>' +
+        '</div>';
+
       root.innerHTML =
         '<div class="bk">' +
+          phoneRow +
           '<div class="bk-viewport">' +
             '<div class="bk-track" data-step="' + step + '">' +
               '<div class="bk-pane">' +
-                '<p class="bk-kicker">Step 1</p>' +
+                '<p class="bk-kicker"><span>1</span> Choose your service</p>' +
+                '<p class="bk-note">Each service is 30 min. Select one or more.</p>' +
                 '<div class="bk-services">' + serviceCards + '</div>' +
-                '<p class="bk-total">' + (total ? chosen.join(", ") + ". " + total + " min" : "Select one or more. Each visit block is 30 min.") + '</p>' +
                 '<button type="button" class="bk-next" data-next ' + (total ? '' : 'disabled') + '>Next</button>' +
+                countLine +
               '</div>' +
               '<div class="bk-pane">' +
                 '<p class="bk-kicker"><button type="button" class="bk-back" data-back>Back</button> Step 2</p>' +
