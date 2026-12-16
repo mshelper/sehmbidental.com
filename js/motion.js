@@ -178,49 +178,6 @@
     });
   }
 
-  function bindCover() {
-    document.querySelectorAll("[data-cover]").forEach(function (root) {
-      var cards = Array.prototype.slice.call(root.querySelectorAll(".cover-card"));
-      if (!cards.length) return;
-      var active = Math.min(2, cards.length - 1);
-      var startX = 0;
-      var tracking = false;
-      function paint() {
-        cards.forEach(function (card, index) {
-          card.style.setProperty("--offset", String(index - active));
-          card.setAttribute("aria-current", index === active ? "true" : "false");
-        });
-      }
-      function go(step) {
-        active = (active + step + cards.length) % cards.length;
-        paint();
-      }
-      root.addEventListener("pointerdown", function (event) {
-        tracking = true;
-        startX = event.clientX;
-      });
-      root.addEventListener("pointerup", function (event) {
-        if (!tracking) return;
-        tracking = false;
-        var dx = event.clientX - startX;
-        if (dx > 36) go(-1);
-        else if (dx < -36) go(1);
-      });
-      root.addEventListener("pointercancel", function () { tracking = false; });
-      cards.forEach(function (card, index) {
-        card.addEventListener("click", function () {
-          active = index;
-          paint();
-        });
-      });
-      var prev = root.parentElement.querySelector("[data-cover-prev]");
-      var next = root.parentElement.querySelector("[data-cover-next]");
-      if (prev) prev.addEventListener("click", function () { go(-1); });
-      if (next) next.addEventListener("click", function () { go(1); });
-      paint();
-    });
-  }
-
   function bindMenu() {
     var header = document.querySelector(".site-header");
     var button = document.querySelector(".menu-btn");
@@ -260,6 +217,5 @@
   bindTilt();
   bindGlass();
   bindMorph();
-  bindCover();
   bindMenu();
 })();
