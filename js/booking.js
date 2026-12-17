@@ -1,15 +1,15 @@
 /* Choosing a time only builds a text to the clinic. Nothing is stored here. */
 (function () {
   var SERVICES = [
-    { id: "cleaning", name: "Cleaning", minutes: 30, icon: "spark" },
-    { id: "polish", name: "Polish", minutes: 30, icon: "shine" },
-    { id: "fluoride", name: "Fluoride", minutes: 30, icon: "drop" },
-    { id: "gum", name: "Gum check", minutes: 30, icon: "heart" },
-    { id: "screening", name: "Oral cancer screening", minutes: 30, icon: "search" },
-    { id: "night", name: "Night guards", minutes: 30, icon: "moon" },
-    { id: "whitening", name: "Whitening", minutes: 30, icon: "sun" },
-    { id: "dentist", name: "Dentist on site", minutes: 30, icon: "tooth" },
-    { id: "checkup", name: "Not sure, checkup", minutes: 30, soft: true, icon: "chat" }
+    { id: "cleaning", name: "Cleaning", icon: "spark" },
+    { id: "polish", name: "Polish", icon: "shine" },
+    { id: "fluoride", name: "Fluoride", icon: "drop" },
+    { id: "gum", name: "Gum check", icon: "heart" },
+    { id: "screening", name: "Oral cancer screening", icon: "search" },
+    { id: "night", name: "Night guards", icon: "moon" },
+    { id: "whitening", name: "Whitening", icon: "sun" },
+    { id: "dentist", name: "Dentist on site", icon: "tooth" },
+    { id: "checkup", name: "Not sure, checkup", soft: true, icon: "chat" }
   ];
 
   var STARTS = ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30"];
@@ -53,10 +53,6 @@
     return list;
   }
 
-  function slotFits(startIndex, blocks) {
-    return startIndex + blocks <= STARTS.length;
-  }
-
   function mount(root) {
     var selected = {};
     var step = 1;
@@ -68,14 +64,6 @@
     SERVICES.forEach(function (service) {
       if (hash === service.id) selected[service.id] = true;
     });
-
-    function minutes() {
-      var total = 0;
-      SERVICES.forEach(function (service) {
-        if (selected[service.id]) total += service.minutes;
-      });
-      return total;
-    }
 
     function names() {
       return SERVICES.filter(function (service) { return selected[service.id]; }).map(function (service) { return service.name; });
@@ -91,8 +79,6 @@
     function render() {
       var strip = root.querySelector("[data-dates]");
       var keepScroll = strip ? strip.scrollLeft : 0;
-      var total = minutes();
-      var blocks = Math.max(1, total / 30);
       var day = days[dayIndex];
       var chosen = names();
       var serviceCards = SERVICES.map(function (service) {
@@ -113,16 +99,15 @@
       }).join("");
 
       var slots = STARTS.map(function (time, index) {
-        var fits = slotFits(index, total ? blocks : 1);
         var on = index === timeIndex ? " is-on" : "";
-        if (!fits || !total) return '<button type="button" class="bk-slot is-short" disabled>' + clockLabel(time) + '</button>';
+        if (!chosen.length) return '<button type="button" class="bk-slot is-short" disabled>' + clockLabel(time) + '</button>';
         return '<button type="button" class="bk-slot' + on + '" data-time="' + index + '">' + clockLabel(time) + '</button>';
       }).join("");
 
       var summary = "";
       if (timeIndex >= 0 && chosen.length) {
         summary = '<p class="bk-summary"><strong>' + chosen.join(", ") + '</strong><br>' +
-          total + ' min<br>' + DAYS[day.getDay()] + ' ' + MONTHS[day.getMonth()] + ' ' + day.getDate() + ' at ' + clockLabel(STARTS[timeIndex]) + '</p>';
+          DAYS[day.getDay()] + ' ' + MONTHS[day.getMonth()] + ' ' + day.getDate() + ' at ' + clockLabel(STARTS[timeIndex]) + '</p>';
       }
 
       var requestHref = "";
@@ -139,7 +124,7 @@
       }
 
       var countLine = chosen.length
-        ? '<p class="bk-count">' + chosen.length + ' selected, about ' + total + ' min</p>'
+        ? '<p class="bk-count">' + chosen.length + ' selected</p>'
         : '';
       var phoneRow =
         '<div class="bk-contact">' +
@@ -154,9 +139,9 @@
             '<div class="bk-track" data-step="' + step + '">' +
               '<div class="bk-pane">' +
                 '<p class="bk-kicker"><span>1</span> Choose your service</p>' +
-                '<p class="bk-note">Each service is 30 min. Select one or more.</p>' +
+                '<p class="bk-note">Select one or more.</p>' +
                 '<div class="bk-services">' + serviceCards + '</div>' +
-                '<button type="button" class="bk-next" data-next ' + (total ? '' : 'disabled') + '>Next</button>' +
+                '<button type="button" class="bk-next" data-next ' + (chosen.length ? '' : 'disabled') + '>Next</button>' +
                 countLine +
               '</div>' +
               '<div class="bk-pane">' +
@@ -188,7 +173,7 @@
       });
       var next = root.querySelector("[data-next]");
       if (next) next.addEventListener("click", function () {
-        if (!minutes()) return;
+        if (!names().length) return;
         step = 2;
         render();
       });
