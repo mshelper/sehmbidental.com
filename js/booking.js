@@ -12,7 +12,8 @@
     { id: "checkup", name: "Not sure, checkup", soft: true, icon: "chat" }
   ];
 
-  var STARTS = ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30"];
+  var LONG_SLOTS = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30"];
+  var FRIDAY_SLOTS = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30"];
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   function clockLabel(value) {
@@ -39,18 +40,33 @@
     return '<svg ' + common + '><path d="M8 16c1-5 3-9 6-9s5 4 6 9"/><path d="M7 16h14M10 20h8"/></svg>';
   }
 
+  function daySlots(date) {
+    var day = date.getDay();
+    if (day === 5) return FRIDAY_SLOTS;
+    if (day === 1 || day === 2 || day === 3 || day === 6) return LONG_SLOTS;
+    return [];
+  }
+
   function openDays() {
     var list = [];
     var cursor = new Date();
     cursor.setHours(12, 0, 0, 0);
     var guard = 0;
-    while (list.length < 15 && guard < 28) {
+    while (list.length < 15 && guard < 40) {
       var day = cursor.getDay();
-      if (day !== 0 && day !== 6) list.push(new Date(cursor.getTime()));
+      if (day !== 0 && day !== 4) list.push(new Date(cursor.getTime()));
       cursor.setDate(cursor.getDate() + 1);
       guard += 1;
     }
     return list;
+  }
+
+  function centerInStrip(strip, button) {
+    if (!strip || !button) return;
+    var stripBox = strip.getBoundingClientRect();
+    var buttonBox = button.getBoundingClientRect();
+    var delta = buttonBox.left - stripBox.left - (stripBox.width - buttonBox.width) / 2;
+    strip.scrollLeft += delta;
   }
 
   function mount(root) {
@@ -98,21 +114,22 @@
           '<span class="bk-mon">' + MONTHS[date.getMonth()] + '</span></button>';
       }).join("");
 
-      var slots = STARTS.map(function (time, index) {
+      var starts = daySlots(day);
+      var slots = starts.map(function (time, index) {
         var on = index === timeIndex ? " is-on" : "";
         if (!chosen.length) return '<button type="button" class="bk-slot is-short" disabled>' + clockLabel(time) + '</button>';
         return '<button type="button" class="bk-slot' + on + '" data-time="' + index + '">' + clockLabel(time) + '</button>';
       }).join("");
 
       var summary = "";
-      if (timeIndex >= 0 && chosen.length) {
+      if (timeIndex >= 0 && chosen.length && starts[timeIndex]) {
         summary = '<p class="bk-summary"><strong>' + chosen.join(", ") + '</strong><br>' +
-          DAYS[day.getDay()] + ' ' + MONTHS[day.getMonth()] + ' ' + day.getDate() + ' at ' + clockLabel(STARTS[timeIndex]) + '</p>';
+          DAYS[day.getDay()] + ' ' + MONTHS[day.getMonth()] + ' ' + day.getDate() + ' at ' + clockLabel(starts[timeIndex]) + '</p>';
       }
 
       var requestHref = "";
-      if (timeIndex >= 0 && chosen.length) {
-        var when = DAYS[day.getDay()] + " " + MONTHS[day.getMonth()] + " " + day.getDate() + " at " + clockLabel(STARTS[timeIndex]);
+      if (timeIndex >= 0 && chosen.length && starts[timeIndex]) {
+        var when = DAYS[day.getDay()] + " " + MONTHS[day.getMonth()] + " " + day.getDate() + " at " + clockLabel(starts[timeIndex]);
         var requestBody = "Hi, I would like to book: " + chosen.join(", ") + " on " + when + ". Name: ";
         requestHref = "sms:+14373313532?&body=" + encodeURIComponent(requestBody);
       }
@@ -191,7 +208,7 @@
           render();
           var strip = root.querySelector("[data-dates]");
           var current = strip && strip.querySelector(".is-on");
-          if (current) current.scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" });
+          centerInStrip(strip, current);
         });
       });
       root.querySelectorAll("[data-time]").forEach(function (button) {
