@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Leave a review | Sehmbi Dental Hygiene</title>
+    <meta name="description" content="Share a few words about your visit at Sehmbi Dental Hygiene in Mississauga.">
+    <meta name="theme-color" content="#0f3b3f">
+    <meta property="og:title" content="Leave a review | Sehmbi Dental Hygiene">
+    <meta property="og:description" content="Share a few words about your visit.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sehmbidental.com/reviews">
+    <meta property="og:site_name" content="Sehmbi Dental Hygiene">
+    <meta property="og:image" content="https://sehmbidental.com/og-image.png">
+    <link rel="canonical" href="https://sehmbidental.com/reviews">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#review">Skip to the review form</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Sehmbi Dental Hygiene, home">
+          <img src="/img/logo-word.webp" alt="Sehmbi Dental Hygiene" width="612" height="434">
+        </a>
+        <nav class="links" id="site-nav" aria-label="Primary">
+          <a href="/#services">Services</a>
+          <a href="/#why">Why us</a>
+          <a href="/#meet">Meet</a>
+          <a href="/#every-visit">Every visit</a>
+          <a href="/book">Book</a>
+          <a href="/#visit">Visit</a>
+        </nav>
+        <a class="phone-link" href="tel:+14373313532">437 331 3532</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-bars" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="booking" id="review">
+        <div class="wrap book-wrap">
+          <p class="eyebrow">Patient stories</p>
+          <h1 class="serif">Leave a review</h1>
+          <p class="review-lead">A few honest words help the next patient feel at ease.</p>
+          <form class="bk" id="review-form" method="post" action="/reviews">
+            <div class="hp" aria-hidden="true">
+              <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <label class="field" for="review-name">
+              <span>Patient name</span>
+              <input id="review-name" name="name" type="text" autocomplete="name" required maxlength="80">
+            </label>
+            <fieldset class="field">
+              <legend>Rating</legend>
+              <div class="star-pick" role="radiogroup" aria-label="Star rating">
+                <button type="button" role="radio" data-star="1" aria-checked="false" aria-label="1 star" tabindex="0"></button>
+                <button type="button" role="radio" data-star="2" aria-checked="false" aria-label="2 stars" tabindex="-1"></button>
+                <button type="button" role="radio" data-star="3" aria-checked="false" aria-label="3 stars" tabindex="-1"></button>
+                <button type="button" role="radio" data-star="4" aria-checked="false" aria-label="4 stars" tabindex="-1"></button>
+                <button type="button" role="radio" data-star="5" aria-checked="false" aria-label="5 stars" tabindex="-1"></button>
+              </div>
+            </fieldset>
+            <label class="field" for="review-comment">
+              <span>Comment</span>
+              <textarea id="review-comment" name="comment" required minlength="5" maxlength="800" rows="5"></textarea>
+              <span class="counter" id="review-count">0 / 800</span>
+            </label>
+            <p class="form-error" id="review-error" role="alert"></p>
+            <button class="bk-next" type="submit">Submit review</button>
+            <p class="review-note">The clinic reads each note before it appears on the site.</p>
+          </form>
+          <div class="bk review-thanks" id="review-thanks" hidden>
+            <p>Thank you for your review! It has been submitted.</p>
+            <p class="review-note"><a href="/">Back to the clinic</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <a class="foot-logo" href="/" aria-label="Sehmbi Dental Hygiene, home">
+          <img src="/img/logo-word.webp" alt="Sehmbi Dental Hygiene" width="612" height="434">
+        </a>
+        <p>Unit 201, 2444 Hurontario Street<br>Mississauga ON</p>
+        <p class="foot-links"><a href="/reviews">Leave a review</a></p>
+        <p class="foot-copy">&copy; All rights reserved.</p>
+        <span class="foot-rule" aria-hidden="true"></span>
+        <p class="disclaimer">Dental hygiene services are provided independently by a registered dental hygienist at the location listed. Not a specialist.</p>
+      </div>
+    </footer>
+    <script src="/js/icons.js" defer></script>
+    <script src="/js/motion.js" defer></script>
+    <script src="/js/reviews.js" defer></script>
+  </body>
+</html>
