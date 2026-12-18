@@ -175,7 +175,7 @@
           <p class="eyebrow">Services</p>
           <h2 class="serif">Everything your smile needs.</h2>
           <div class="svc-grid">
-            <article class="svc" data-fx="sparkle">
+            <article class="svc" data-id="cleaning" data-fx="sparkle">
               <img src="/img/tooth-cleaning.webp" alt="" width="315" height="330">
               <div class="svc-copy">
                 <h3>Cleaning</h3>
@@ -183,7 +183,7 @@
                 <button class="book-this" type="button" data-book-service="cleaning">Book this</button>
               </div>
             </article>
-            <article class="svc" data-fx="sweep">
+            <article class="svc" data-id="polish" data-fx="sweep">
               <img src="/img/tooth-polish.webp" alt="" width="420" height="394">
               <div class="svc-copy">
                 <h3>Polish</h3>
@@ -191,7 +191,7 @@
                 <button class="book-this" type="button" data-book-service="polish">Book this</button>
               </div>
             </article>
-            <article class="svc" data-fx="shimmer">
+            <article class="svc" data-id="fluoride" data-fx="shimmer">
               <img src="/img/tooth-fluoride.webp" alt="" width="245" height="330">
               <div class="svc-copy">
                 <h3>Fluoride</h3>
@@ -199,7 +199,7 @@
                 <button class="book-this" type="button" data-book-service="fluoride">Book this</button>
               </div>
             </article>
-            <article class="svc" data-fx="pulse">
+            <article class="svc" data-id="gum" data-fx="pulse">
               <img src="/img/tooth-gum.webp" alt="" width="315" height="315">
               <div class="svc-copy">
                 <h3>Gum check</h3>
@@ -207,7 +207,7 @@
                 <button class="book-this" type="button" data-book-service="gum">Book this</button>
               </div>
             </article>
-            <article class="svc" data-fx="scan">
+            <article class="svc" data-id="screening" data-fx="scan">
               <img src="/img/tooth-screening.webp" alt="" width="320" height="300">
               <div class="svc-copy">
                 <h3>Oral cancer screening</h3>
@@ -215,7 +215,7 @@
                 <button class="book-this" type="button" data-book-service="screening">Book this</button>
               </div>
             </article>
-            <article class="svc" data-fx="guard">
+            <article class="svc" data-id="night" data-fx="guard">
               <img src="/img/tooth-night.webp" alt="" width="280" height="315">
               <div class="svc-copy">
                 <h3>Night guards</h3>
@@ -223,7 +223,7 @@
                 <button class="book-this" type="button" data-book-service="night">Book this</button>
               </div>
             </article>
-            <article class="svc" data-fx="glow">
+            <article class="svc" data-id="whitening" data-fx="glow">
               <img src="/img/tooth-whitening.webp" alt="" width="305" height="330">
               <div class="svc-copy">
                 <h3>Whitening</h3>
@@ -231,7 +231,7 @@
                 <button class="book-this" type="button" data-book-service="whitening">Book this</button>
               </div>
             </article>
-            <article class="svc" data-fx="lift">
+            <article class="svc" data-id="dentist" data-fx="lift">
               <img src="/img/tooth-dentist.webp" alt="" width="402" height="440">
               <div class="svc-copy">
                 <h3>Dentist on site</h3>
@@ -250,6 +250,15 @@
             <img src="/img/kit.webp" alt="Toothbrush, toothpaste and floss" width="640" height="640">
             <p class="kit-line">Free toothbrush, toothpaste and floss.</p>
           </article>
+        </div>
+      </section>
+
+      <section class="reviews" id="patient-reviews" hidden>
+        <div class="wrap">
+          <p class="eyebrow">Kind words</p>
+          <h2 class="serif">From our patients.</h2>
+          <div class="review-grid" data-reviews></div>
+          <p class="review-leave"><a href="/reviews">Leave a review</a></p>
         </div>
       </section>
 
@@ -290,12 +299,15 @@
           <img src="/img/logo-word.webp" alt="Sehmbi Dental Hygiene" width="612" height="434">
         </a>
         <p>Unit 201, 2444 Hurontario Street<br>Mississauga ON</p>
+        <p class="foot-links"><a href="/reviews">Leave a review</a></p>
         <p class="foot-copy">&copy; All rights reserved.</p>
         <span class="foot-rule" aria-hidden="true"></span>
         <p class="disclaimer">Dental hygiene services are provided independently by a registered dental hygienist at the location listed. Not a specialist.</p>
       </div>
     </footer>
+    <script src="/js/icons.js" defer></script>
     <script src="/js/motion.js" defer></script>
     <script src="/js/booking.js" defer></script>
+    <script src="/js/site.js" defer></script>
   </body>
 </html>
