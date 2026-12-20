@@ -56,7 +56,7 @@
     var svg = document.createElementNS(SVG, "svg");
     svg.setAttribute("width", "28");
     svg.setAttribute("height", "28");
-    svg.setAttribute("viewBox", "0 0 28 28");
+    svg.setAttribute("viewBox", name === "star" ? "5 2.8 18 18" : "0 0 28 28");
     svg.setAttribute("fill", "none");
     svg.setAttribute("stroke", "currentColor");
     svg.setAttribute("stroke-width", "1.6");

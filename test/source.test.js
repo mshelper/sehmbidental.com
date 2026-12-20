@@ -70,8 +70,9 @@ describe("source safety", () => {
     assert.match(css, /\.review-stars \.is-on svg[\s\S]*fill:\s*currentColor/);
     assert.match(css, /\.star-pick button \{[\s\S]*color:\s*var\(--gold\)/);
     assert.match(css, /\.review-stars \{[\s\S]*color:\s*var\(--gold\)/);
-    assert.match(css, /\.star-pick svg \{ width: 36px; height: 36px; \}/);
-    assert.match(css, /\.review-stars svg \{ width: 26px; height: 26px; \}/);
+    assert.match(css, /\.star-pick svg \{ width: 40px; height: 40px; \}/);
+    assert.match(css, /\.review-stars svg \{ width: 28px; height: 28px; \}/);
+    assert.match(fs.readFileSync(path.join(root, "js/icons.js"), "utf8"), /name === "star" \? "5 2\.8 18 18"/);
     assert.match(reviews, /is-preview/);
     assert.match(reviews, /pointerenter/);
   });
