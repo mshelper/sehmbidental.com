@@ -8,6 +8,7 @@
   var thanks = document.getElementById("review-thanks");
   var honeypot = form.querySelector("[name=website]");
   var stars = Array.prototype.slice.call(form.querySelectorAll("[data-star]"));
+  var picker = form.querySelector(".star-pick");
   var rating = 0;
   var sending = false;
 
@@ -15,6 +16,10 @@
     button.appendChild(window.SehmbiIcons.create("star"));
     button.addEventListener("click", function () {
       setRating(Number(button.getAttribute("data-star")));
+    });
+    button.addEventListener("pointerenter", function (event) {
+      if (event.pointerType && event.pointerType !== "mouse") return;
+      paintStars(Number(button.getAttribute("data-star")), true);
     });
     button.addEventListener("keydown", function (event) {
       var index = stars.indexOf(button);
@@ -30,11 +35,25 @@
     });
   });
 
+  if (picker) {
+    picker.addEventListener("pointerleave", function () {
+      paintStars(rating, false);
+    });
+  }
+
+  function paintStars(value, previewing) {
+    stars.forEach(function (button, index) {
+      var lit = index < value;
+      button.classList.toggle("is-on", !previewing && lit);
+      button.classList.toggle("is-preview", previewing && lit);
+    });
+  }
+
   function setRating(value) {
     rating = value;
+    paintStars(rating, false);
     stars.forEach(function (button, index) {
       var on = index + 1 === value;
-      button.classList.toggle("is-on", index < value);
       button.setAttribute("aria-checked", on ? "true" : "false");
       button.tabIndex = on || (value === 0 && index === 0) ? 0 : -1;
     });

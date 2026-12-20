@@ -62,6 +62,16 @@ describe("source safety", () => {
     assert.ok(html.indexOf('id="every-visit"') < html.indexOf('id="patient-reviews"'));
   });
 
+  it("fills selected and hovered stars in gold", () => {
+    const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+    const reviews = fs.readFileSync(path.join(root, "js/reviews.js"), "utf8");
+    assert.match(css, /\.star-pick button\.is-on svg[\s\S]*fill:\s*currentColor/);
+    assert.match(css, /\.star-pick button\.is-preview svg[\s\S]*fill:\s*currentColor/);
+    assert.match(css, /\.review-stars \.is-on svg[\s\S]*fill:\s*currentColor/);
+    assert.match(reviews, /is-preview/);
+    assert.match(reviews, /pointerenter/);
+  });
+
   it("asks for a username and a password, and does not embed a password", () => {
     const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
     assert.match(admin, /<span>Username<\/span>/);

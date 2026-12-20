@@ -1284,6 +1284,8 @@ html.motion .spark-c { animation-delay: 1.1s; }
 }
 .review-stars { display: flex; gap: 0.12rem; margin: 0; color: #e4d8c4; }
 .review-stars .is-on { color: var(--gold3); }
+.review-stars .is-on svg,
+.review-stars .is-on svg path { fill: currentColor; }
 .review-stars svg { width: 18px; height: 18px; }
 .review-card blockquote {
   margin: 0.7rem 0 0.85rem;
@@ -1353,7 +1355,12 @@ html.motion .spark-c { animation-delay: 1.1s; }
   cursor: pointer;
   padding: 0;
 }
-.star-pick button.is-on { color: var(--gold); }
+.star-pick button.is-on,
+.star-pick button.is-preview { color: var(--gold); }
+.star-pick button.is-on svg,
+.star-pick button.is-on svg path,
+.star-pick button.is-preview svg,
+.star-pick button.is-preview svg path { fill: currentColor; }
 .star-pick svg { width: 28px; height: 28px; }
 .counter { margin: 0; text-align: right; color: var(--muted); font-size: 0.85rem; font-weight: 500; }
 .counter.is-low { color: var(--gold3); }
