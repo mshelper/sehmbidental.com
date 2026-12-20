@@ -1282,11 +1282,14 @@ html.motion .spark-c { animation-delay: 1.1s; }
   border: 1px solid rgba(201, 161, 74, 0.4);
   box-shadow: 0 16px 34px rgba(15, 59, 63, 0.08);
 }
-.review-stars { display: flex; gap: 0.12rem; margin: 0; color: #e4d8c4; }
-.review-stars .is-on { color: var(--gold3); }
+.review-stars { display: flex; gap: 0.18rem; margin: 0; color: var(--gold); }
+.review-stars .is-on,
+.review-stars .is-off { color: var(--gold); }
 .review-stars .is-on svg,
 .review-stars .is-on svg path { fill: currentColor; }
-.review-stars svg { width: 18px; height: 18px; }
+.review-stars .is-off svg,
+.review-stars .is-off svg path { fill: none; }
+.review-stars svg { width: 26px; height: 26px; }
 .review-card blockquote {
   margin: 0.7rem 0 0.85rem;
   font-family: var(--serif);
@@ -1344,14 +1347,14 @@ html.motion .spark-c { animation-delay: 1.1s; }
   color: var(--ink);
 }
 .field textarea, .admin-card textarea { min-height: 8rem; resize: vertical; }
-.star-pick { display: flex; gap: 0.1rem; }
+.star-pick { display: flex; gap: 0.15rem; }
 .star-pick button {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3.2rem;
+  height: 3.2rem;
   border: 0;
-  border-radius: 0.6rem;
+  border-radius: 0.7rem;
   background: transparent;
-  color: #ddd4c6;
+  color: var(--gold);
   cursor: pointer;
   padding: 0;
 }
@@ -1361,7 +1364,9 @@ html.motion .spark-c { animation-delay: 1.1s; }
 .star-pick button.is-on svg path,
 .star-pick button.is-preview svg,
 .star-pick button.is-preview svg path { fill: currentColor; }
-.star-pick svg { width: 28px; height: 28px; }
+.star-pick button:not(.is-on):not(.is-preview) svg,
+.star-pick button:not(.is-on):not(.is-preview) svg path { fill: none; }
+.star-pick svg { width: 36px; height: 36px; }
 .counter { margin: 0; text-align: right; color: var(--muted); font-size: 0.85rem; font-weight: 500; }
 .counter.is-low { color: var(--gold3); }
 .form-error { min-height: 1.2rem; margin: 0.2rem 0 0.6rem; color: #8d3b32; text-align: left; }
